@@ -2,6 +2,7 @@
 
 一份可实践、可检索的 AI 学习笔记，涵盖：
 
+- 在线访问：<https://jyjy-art.github.io/applicableai-notes/>
 - Codex 的工作方式、任务表达、项目定制与验证
 - OpenAI Responses API 的基础使用、安全边界与上线检查
 - CC Switch 的定位、供应商切换流程与排查方法
