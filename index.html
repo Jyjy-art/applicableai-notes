@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="applicableai.notes：一份可实践、可检索的 AI 学习笔记，涵盖 Codex、OpenAI API、CC Switch、提示词与智能体工作流。"
+    />
+    <meta name="theme-color" content="#f1ede3" />
+    <title>applicableai.notes · 可实践的 AI 知识库</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        const storedTheme = localStorage.getItem("notes-theme");
+        if (storedTheme === "dark" || (!storedTheme && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
+
+    <div class="page-grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="mini-brand" href="#home" aria-label="applicableai.notes 首页">
+        <span class="mini-brand-mark" aria-hidden="true">a.</span>
+        <span>applicableai.notes</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="search-trigger" type="button" data-focus-search aria-label="搜索知识库">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <button class="icon-button theme-toggle" type="button" aria-label="切换深色模式" title="切换主题">
+          <svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20.4 14.3A8.5 8.5 0 0 1 9.7 3.6 8.5 8.5 0 1 0 20.4 14.3Z"></path>
+          </svg>
+        </button>
+        <button class="icon-button menu-toggle" type="button" aria-label="打开导航" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="site-shell">
+      <aside class="sidebar" aria-label="知识库导航">
+        <a class="brand" href="#home">
+          <span class="brand-orbit" aria-hidden="true">
+            <span>a</span>
+          </span>
+          <span class="brand-copy">
+            <strong>applicableai</strong>
+            <span>.notes</span>
+          </span>
+        </a>
+
+        <p class="sidebar-kicker">AI 实践者手记</p>
+
+        <nav class="side-nav">
+          <a class="nav-link is-active" href="#home" data-section="home">
+            <span class="nav-index">00</span>
+            <span>起点</span>
+          </a>
+          <a class="nav-link" href="#codex" data-section="codex">
+            <span class="nav-index">01</span>
+            <span>Codex</span>
+            <span class="nav-count">6</span>
+          </a>
+          <a class="nav-link" href="#api" data-section="api">
+            <span class="nav-index">02</span>
+            <span>API</span>
+            <span class="nav-count">5</span>
+          </a>
+          <a class="nav-link" href="#ccswitch" data-section="ccswitch">
+            <span class="nav-index">03</span>
+            <span>CC Switch</span>
+            <span class="nav-count">4</span>
+          </a>
+          <a class="nav-link" href="#workflow" data-section="workflow">
+            <span class="nav-index">04</span>
+            <span>工作流</span>
+            <span class="nav-count">5</span>
+          </a>
+          <a class="nav-link" href="#prompts" data-section="prompts">
+            <span class="nav-index">05</span>
+            <span>提示词</span>
+            <span class="nav-count">6</span>
+          </a>
+          <a class="nav-link" href="#glossary" data-section="glossary">
+            <span class="nav-index">06</span>
+            <span>术语表</span>
+            <span class="nav-count">9</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <p>持续更新</p>
+          <span>最后核对 · 2026.12</span>
+        </div>
+      </aside>
+
+      <main id="main-content">
+        <section class="hero section" id="home" data-observe>
+          <div class="hero-copy">
+            <p class="eyebrow"><span>FIELD NOTES / 001</span><span>AI, MADE USEFUL.</span></p>
+            <h1>
+              把 AI 用成<span class="heading-accent">能力</span>，<br />
+              而不只是答案。
+            </h1>
+            <p class="hero-lede">
+              从 Codex 到 API，从 CC Switch 到提示词与工作流。这里记录真正能复用的方法、判断和踩坑经验。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#codex">
+                开始阅读
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </a>
+              <button class="button button-ghost" type="button" data-focus-search>
+                搜索一个概念
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="今日学习路径">
+            <div class="visual-topline">
+              <span>TODAY'S PATH</span>
+              <span>28 MIN</span>
+            </div>
+            <div class="path-line" aria-hidden="true"></div>
+            <ol class="path-list">
+              <li class="is-current">
+                <span class="path-number">01</span>
+                <div>
+                  <strong>建立心智模型</strong>
+                  <span>Codex 不是一个更快的聊天框</span>
+                </div>
+                <span class="path-time">8'</span>
+              </li>
+              <li>
+                <span class="path-number">02</span>
+                <div>
+                  <strong>完成一次调用</strong>
+                  <span>理解 API 请求、响应与边界</span>
+                </div>
+                <span class="path-time">10'</span>
+              </li>
+              <li>
+                <span class="path-number">03</span>
+                <div>
+                  <strong>连接你的工具</strong>
+                  <span>用 CC Switch 管理供应商配置</span>
+                </div>
+                <span class="path-time">10'</span>
+              </li>
+            </ol>
+            <div class="visual-footer">
+              <span class="orbit-mini" aria-hidden="true"></span>
+              <span>循序渐进，不追热闹</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="learning-strip" aria-label="学习概览">
+          <div class="stat">
+            <strong>03</strong>
+            <span>核心技术栈</span>
+          </div>
+          <div class="stat">
+            <strong>20+</strong>
+            <span>关键概念</span>
+          </div>
+          <div class="stat stat-progress">
+            <div class="progress-copy">
+              <strong data-progress-number>0%</strong>
+              <span>我的学习进度</span>
+            </div>
+            <div class="progress-track" aria-label="学习进度">
+              <span data-progress-bar></span>
+            </div>
+          </div>
+          <a class="strip-link" href="#checklist">
+            查看清单
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </section>
+
+        <section class="search-panel" aria-label="搜索知识库">
+          <div class="search-box">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <label class="sr-only" for="knowledge-search">搜索知识库</label>
+            <input
+              id="knowledge-search"
+              type="search"
+              placeholder="搜索 Codex、API、MCP、提示词……"
+              autocomplete="off"
+              data-search-input
+            />
+            <kbd>⌘ K</kbd>
+          </div>
+          <div class="filter-row" aria-label="按主题筛选">
+            <button class="filter-chip is-active" type="button" data-filter="all">全部</button>
+            <button class="filter-chip" type="button" data-filter="codex">Codex</button>
+            <button class="filter-chip" type="button" data-filter="api">API</button>
+            <button class="filter-chip" type="button" data-filter="ccswitch">CC Switch</button>
+            <button class="filter-chip" type="button" data-filter="workflow">工作流</button>
+            <button class="filter-chip" type="button" data-filter="prompt">提示词</button>
+          </div>
+          <p class="search-status" aria-live="polite" data-search-status></p>
+        </section>
+
+        <div class="knowledge-content" data-knowledge-content>
+          <section class="section chapter" id="codex" data-observe>
+            <header class="chapter-header">
+              <p class="chapter-index">01 / CODEX</p>
+              <div>
+                <h2>与你的代码库一起工作</h2>
+                <p>Codex 的价值不只是生成代码，而是理解上下文、执行检查，并把任务推进到可验证的结果。</p>
+              </div>
+            </header>
+
+            <div class="lesson-grid">
+              <article class="lesson-card lesson-card-featured search-card" data-topic="codex">
+                <div class="card-meta">
+                  <span>MINDSET</span>
+                  <button class="bookmark-button" type="button" aria-label="收藏：Codex 是什么" aria-pressed="false" data-bookmark="codex-what">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4.5h12v16l-6-4-6 4z"></path></svg>
+                  </button>
+                </div>
+                <h3>Codex 是什么？</h3>
+                <p>
+                  一个能读写工作区、运行命令、调用工具并持续完成任务的编码智能体。桌面端适合规划与审阅，终端适合快速执行，IDE 适合紧贴代码修改。
+                </p>
+                <div class="concept-line">
+                  <span>输入</span><i></i><span>行动</span><i></i><span>证据</span>
+                </div>
+                <p class="card-footnote">关键变化：从“回答一个问题”变成“交付一个经过验证的结果”。</p>
+              </article>
+
+              <article class="lesson-card search-card" data-topic="codex">
+                <div class="card-meta"><span>WORKFLOW</span><span>01</span></div>
+                <h3>先给上下文，再给任务</h3>
+                <p>
+                  明确目标、相关文件、约束和完成标准。复杂任务先让它调查与规划，确认方向后再实施，能显著减少返工。
+                </p>
+                <ol class="mini-steps">
+                  <li><span>1</span>指出问题与目标</li>
+                  <li><span>2</span>划定可修改范围</li>
+                  <li><span>3</span>定义验收证据</li>
+                </ol>
+              </article>
+
+              <article class="lesson-card search-card" data-topic="codex">
+                <div class="card-meta"><span>CUSTOMIZATION</span><span>02</span></div>
+                <h3>把重复规则写进 AGENTS.md</h3>
+                <p>
+                  项目级约定适合放在仓库的 <code>AGENTS.md</code>：测试命令、代码风格、目录边界和提交要求。越靠近子目录的说明越具体。
+                </p>
+                <div class="tag-row">
+                  <span>团队规范</span><span>可复用</span><span>靠近代码</span>
+                </div>
+              </article>
+
+              <article class="lesson-card search-card" data-topic="codex">
+                <div class="card-meta"><span>CONTROL</span><span>03</span></div>
+                <h3>权限不是小事</h3>
+                <p>
+                  工作区写入、网络访问和外部操作应当按任务逐步授权。涉及删除、发布、付费或生产环境时，先确认精确目标。
+                </p>
+                <div class="callout callout-warm">
+                  <span>规则</span>
+                  <p>最小权限、明确范围、可恢复优先。</p>
+                </div>
+              </article>
+
+              <article class="lesson-card lesson-card-wide search-card" data-topic="codex">
+                <div class="card-meta"><span>MENTAL MODEL</span><span>04</span></div>
+                <div class="split-content">
+                  <div>
+                    <h3>四种常见入口，一个共同目标</h3>
+                    <p>
+                      桌面应用适合长任务、计划与结果审阅；CLI 适合在终端和远程环境中工作；IDE 扩展适合贴近期代码；云端任务适合把独立工作交给隔离环境。
+                    </p>
+                  </div>
+                  <div class="surface-map" aria-label="Codex 常见入口">
+                    <div><span>01</span><strong>Desktop</strong><small>规划 / 审阅</small></div>
+                    <div><span>02</span><strong>CLI</strong><small>终端 / 自动化</small></div>
+                    <div><span>03</span><strong>IDE</strong><small>代码 / 即时修改</small></div>
+                    <div><span>04</span><strong>Cloud</strong><small>隔离 / 并行</small></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="lesson-card search-card" data-topic="codex">
+                <div class="card-meta"><span>VERIFICATION</span><span>05</span></div>
+                <h3>没有验证，就不算完成</h3>
+                <p>
+                  让 Codex 运行相关测试、构建或静态检查，并阅读实际输出。测试没覆盖的地方，用截图、请求结果或复现步骤补证。
+                </p>
+                <div class="evidence-list">
+                  <span>测试通过</span><span>构建成功</span><span>页面可用</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="prompt-example">
+              <div class="prompt-example-head">
+                <span>可直接套用的任务模板</span>
+                <button class="copy-button" type="button" data-copy-target="codex-prompt">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                  复制
+                </button>
+              </div>
+              <pre><code id="codex-prompt"><span class="code-muted"># 背景</span>
+项目位于 [路径]，技术栈是 [框架/版本]。
+
+<span class="code-muted"># 目标</span>
+实现 [具体功能]，用户应能 [可观察结果]。
+
+<span class="code-muted"># 约束</span>
+- 保留现有 [接口/设计/数据结构]
+- 只修改 [范围]
+- 不引入 [不需要的依赖]
+
+<span class="code-muted"># 完成标准</span>
+- [测试 1] 通过
+- [测试 2] 通过
+- 最终说明修改内容、验证方式和残余风险</code></pre>
+            </div>
+
+            <div class="source-note">
+              <span>延伸阅读</span>
+              <a href="https://developers.openai.com/codex/" target="_blank" rel="noreferrer">OpenAI Codex 官方文档 ↗</a>
+              <a href="https://developers.openai.com/codex/concepts/customization" target="_blank" rel="noreferrer">定制与 AGENTS.md ↗</a>
+            </div>
+          </section>
+
+          <section class="section chapter" id="api" data-observe>
+            <header class="chapter-header">
+              <p class="chapter-index">02 / API</p>
+              <div>
+                <h2>让模型能力进入产品</h2>
+                <p>API 是一份稳定的系统接口：你发送输入与参数，模型返回文本、结构或工具调用，再由你的应用决定下一步。</p>
+              </div>
+            </header>
+
+            <div class="api-flow" aria-label="API 调用流程">
+              <div><span>01</span><strong>应用</strong><small>验证、组织上下文</small></div>
+              <i aria-hidden="true"></i>
+              <div><span>02</span><strong>Responses API</strong><small>模型、工具与参数</small></div>
+              <i aria-hidden="true"></i>
+              <div><span>03</span><strong>响应</strong><small>文本 / 结构 / 工具调用</small></div>
+              <i aria-hidden="true"></i>
+              <div><span>04</span><strong>你的业务逻辑</strong><small>展示、存储、继续执行</small></div>
+            </div>
+
+            <div class="lesson-grid">
+              <article class="lesson-card search-card" data-topic="api">
+                <div class="card-meta"><span>FIRST STEP</span><span>01</span></div>
+                <h3>先选对 API</h3>
+                <p>
+                  新项目通常优先从 Responses API 入手，因为它把文本、图像输入和工具调用放在统一的响应模型里。具体模型与参数以官方文档为准。
+                </p>
+                <div class="tag-row"><span>统一接口</span><span>工具调用</span><span>适合新项目</span></div>
+              </article>
+
+              <article class="lesson-card lesson-card-alert search-card" data-topic="api">
+                <div class="card-meta"><span>SECURITY</span><span>!</span></div>
+                <h3>API Key 永远不要进浏览器</h3>
+                <p>
+                  前端代码是公开的。密钥只能放在服务端环境变量或密钥管理服务中，并通过你自己的后端转发请求。
+                </p>
+                <div class="code-inline">
+                  <code>Authorization: Bearer $OPENAI_API_KEY</code>
+                </div>
+              </article>
+
+              <article class="lesson-card lesson-card-wide search-card" data-topic="api">
+                <div class="card-meta"><span>QUICKSTART</span><span>02</span></div>
+                <h3>最小请求示例</h3>
+                <p>把模型名替换成你有权限使用的模型。不要直接在网页或移动端调用携带长期密钥的接口。</p>
+                <div class="code-block">
+                  <div class="code-block-head">
+                    <span>curl</span>
+                    <button class="copy-button" type="button" data-copy-target="api-curl">复制</button>
+                  </div>
+                  <pre><code id="api-curl">curl https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "YOUR_MODEL",
+    "input": "用三句话解释什么是上下文工程"
+  }'</code></pre>
+                </div>
+              </article>
+
+              <article class="lesson-card search-card" data-topic="api">
+                <div class="card-meta"><span>OUTPUT</span><span>03</span></div>
+                <h3>不要靠猜响应格式</h3>
+                <p>
+                  需要稳定数据时使用结构化输出；需要实时体验时使用流式返回；长任务则考虑后台执行和状态轮询。
+                </p>
+                <ul class="plain-list">
+                  <li>结构化：字段稳定、便于校验</li>
+                  <li>流式：降低首字延迟</li>
+                  <li>后台：适合长耗时任务</li>
+                </ul>
+              </article>
+
+              <article class="lesson-card search-card" data-topic="api">
+                <div class="card-meta"><span>PRODUCTION</span><span>04</span></div>
+                <h3>上线前的六项检查</h3>
+                <div class="check-list compact">
+                  <label><input type="checkbox" data-check="api-key" /><span>密钥只存在于服务端</span></label>
+                  <label><input type="checkbox" data-check="api-timeout" /><span>设置超时与有限重试</span></label>
+                  <label><input type="checkbox" data-check="api-limits" /><span>限制请求频率与用户额度</span></label>
+                  <label><input type="checkbox" data-check="api-cost" /><span>记录 token 与成本</span></label>
+                  <label><input type="checkbox" data-check="api-validate" /><span>校验模型输出</span></label>
+                  <label><input type="checkbox" data-check="api-observe" /><span>保留错误与延迟日志</span></label>
+                </div>
+              </article>
+            </div>
+
+            <div class="source-note">
+              <span>官方入口</span>
+              <a href="https://platform.openai.com/docs/quickstart" target="_blank" rel="noreferrer">API 快速开始 ↗</a>
+              <a href="https://platform.openai.com/docs/api-reference/responses" target="_blank" rel="noreferrer">Responses API 参考 ↗</a>
+            </div>
+          </section>
+
+          <section class="section chapter" id="ccswitch" data-observe>
+            <header class="chapter-header">
+              <p class="chapter-index">03 / CC SWITCH</p>
+              <div>
+                <h2>把配置切换变成一次点击</h2>
+                <p>CC Switch 是本地配置管理工具，用统一界面管理 Claude Code、Codex 等 CLI 的供应商档案。它不产生模型能力，也不替代 API。</p>
+              </div>
+            </header>
+
+            <div class="switch-hero">
+              <div class="switch-visual">
+                <div class="switch-app">
+                  <span class="app-orbit">C</span>
+                  <div>
+                    <strong>CC Switch</strong>
+                    <small>Provider control center</small>
+                  </div>
+                  <span class="status-tag">RUNNING</span>
+                </div>
+                <div class="switch-line" aria-hidden="true"></div>
+                <div class="switch-targets">
+                  <span>Claude Code</span><span>Codex</span><span>Other CLIs</span>
+                </div>
+              </div>
+              <div class="switch-copy">
+                <p class="eyebrow"><span>LOCAL CONFIG MANAGER</span></p>
+                <h3>切换的是“配置”，<br />不是模型本身。</h3>
+                <p>
+                  每个供应商档案通常包含接口地址、密钥和模型信息。CC Switch 把分散在多个工具里的配置集中管理，让你按项目或成本快速切换。
+                </p>
+                <div class="definition">
+                  <span>一句话理解</span>
+                  <p>它是多个 AI 编程 CLI 的“供应商遥控器”。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline">
+              <article class="timeline-item search-card" data-topic="ccswitch">
+                <span class="timeline-number">01</span>
+                <div>
+                  <h3>打开应用并选择目标工具</h3>
+                  <p>在 CC Switch 中选中 Claude Code、Codex 或其他已支持的 CLI，进入对应的供应商管理页面。</p>
+                </div>
+              </article>
+              <article class="timeline-item search-card" data-topic="ccswitch">
+                <span class="timeline-number">02</span>
+                <div>
+                  <h3>创建供应商档案</h3>
+                  <p>按服务商文档填写接口地址、API Key、模型名和必要的兼容参数。不同服务商支持的命令能力可能不同。</p>
+                </div>
+              </article>
+              <article class="timeline-item search-card" data-topic="ccswitch">
+                <span class="timeline-number">03</span>
+                <div>
+                  <h3>启用档案并重新打开 CLI</h3>
+                  <p>切换后，在终端重新进入目标工具并运行一个最小请求。若仍使用旧配置，检查当前档案、环境变量和终端会话。</p>
+                </div>
+              </article>
+              <article class="timeline-item search-card" data-topic="ccswitch">
+                <span class="timeline-number">04</span>
+                <div>
+                  <h3>验证模型、延迟与费用</h3>
+                  <p>“能返回结果”不等于“配置正确”。还要确认实际模型、上下文长度、工具调用能力、计费方和隐私边界。</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="comparison-table-wrap">
+              <table class="comparison-table">
+                <caption>三个概念别混淆</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">对象</th>
+                    <th scope="col">主要作用</th>
+                    <th scope="col">出现问题先查</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Codex</th>
+                    <td>在代码库中理解、修改并验证任务</td>
+                    <td>上下文、权限、项目说明、测试</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OpenAI API</th>
+                    <td>把模型能力接入自己的产品</td>
+                    <td>密钥、请求参数、额度、响应格式</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CC Switch</th>
+                    <td>集中切换多个 CLI 的供应商配置</td>
+                    <td>当前档案、接口地址、终端重启、兼容性</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-danger">
+              <span>安全边界</span>
+              <p>
+                API Key 是敏感凭据。不要截图分享配置页，不要把本地配置文件提交到 Git，也不要把“方便切换”理解为可以忽略服务商的隐私与使用条款。
+              </p>
+            </div>
+
+            <div class="source-note">
+              <span>项目入口</span>
+              <a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noreferrer">CC Switch GitHub ↗</a>
+              <a href="https://ccswitch.io" target="_blank" rel="noreferrer">CC Switch 官方网站 ↗</a>
+            </div>
+          </section>
+
+          <section class="section chapter" id="workflow" data-observe>
+            <header class="chapter-header">
+              <p class="chapter-index">04 / WORKFLOW</p>
+              <div>
+                <h2>从一句话到可交付作品</h2>
+                <p>好结果来自一套可重复的流程：明确问题、收集上下文、小步执行、验证结果，再把经验沉淀下来。</p>
+              </div>
+            </header>
+
+            <div class="workflow-roadmap">
+              <article class="workflow-card search-card" data-topic="workflow">
+                <span class="workflow-icon">01</span>
+                <h3>定义</h3>
+                <p>用一句话说清用户是谁、要解决什么、成功后能看到什么。模糊目标先变成可验证的小目标。</p>
+                <span class="workflow-output">产出：任务说明</span>
+              </article>
+              <article class="workflow-card search-card" data-topic="workflow">
+                <span class="workflow-icon">02</span>
+                <h3>探查</h3>
+                <p>先读现有文件、运行基线测试、查清依赖。不要在不了解现状时直接重写。</p>
+                <span class="workflow-output">产出：上下文摘要</span>
+              </article>
+              <article class="workflow-card search-card" data-topic="workflow">
+                <span class="workflow-icon">03</span>
+                <h3>执行</h3>
+                <p>保持改动范围清晰。复杂任务拆成可回滚的步骤，每步都留下能判断结果是否正确的证据。</p>
+                <span class="workflow-output">产出：可运行改动</span>
+              </article>
+              <article class="workflow-card search-card" data-topic="workflow">
+                <span class="workflow-icon">04</span>
+                <h3>验证</h3>
+                <p>运行测试、构建和真实场景检查。失败时先读日志和复现，再修改，而不是靠猜测反复试。</p>
+                <span class="workflow-output">产出：验证记录</span>
+              </article>
+              <article class="workflow-card search-card" data-topic="workflow">
+                <span class="workflow-icon">05</span>
+                <h3>沉淀</h3>
+                <p>把稳定规则写进 AGENTS.md，把重复步骤做成 skill 或脚本，把可复用表达加入提示词库。</p>
+                <span class="workflow-output">产出：团队资产</span>
+              </article>
+            </div>
+
+            <div class="related-grid">
+              <article class="related-card search-card" data-topic="workflow">
+                <span class="related-label">CONTEXT</span>
+                <h3>上下文工程</h3>
+                <p>决定模型在每一步能看到什么。好上下文应当相关、准确、足够，但不过载。</p>
+              </article>
+              <article class="related-card search-card" data-topic="workflow">
+                <span class="related-label">MCP</span>
+                <h3>连接外部工具</h3>
+                <p>MCP 让智能体以标准方式访问数据与工具。连接前先确认数据权限与可用范围。</p>
+              </article>
+              <article class="related-card search-card" data-topic="workflow">
+                <span class="related-label">SKILLS</span>
+                <h3>固化可复用流程</h3>
+                <p>当一套步骤被反复使用时，把它写成 skill，比每次重新解释更稳定。</p>
+              </article>
+              <article class="related-card search-card" data-topic="workflow">
+                <span class="related-label">AGENTS</span>
+                <h3>拆分协作任务</h3>
+                <p>并行适合彼此独立、边界清楚的子任务。共享写操作和强依赖任务要谨慎并行。</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section chapter" id="prompts" data-observe>
+            <header class="chapter-header">
+              <p class="chapter-index">05 / PROMPTS</p>
+              <div>
+                <h2>让表达更接近结果</h2>
+                <p>好提示词不是“更礼貌”，而是减少歧义：明确角色、上下文、动作、约束和验收方式。</p>
+              </div>
+            </header>
+
+            <div class="prompt-grid">
+              <article class="prompt-card search-card" data-topic="prompt">
+                <div class="prompt-card-head">
+                  <span>01 · 代码修改</span>
+                  <button class="copy-button copy-icon-button" type="button" aria-label="复制提示词" data-copy-target="prompt-edit">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                  </button>
+                </div>
+                <p id="prompt-edit">先检查相关代码与测试，再修改 <code>[文件/功能]</code>。保持现有接口不变，不引入新依赖。完成后运行 <code>[测试命令]</code>，展示结果并说明剩余风险。</p>
+              </article>
+              <article class="prompt-card search-card" data-topic="prompt">
+                <div class="prompt-card-head">
+                  <span>02 · 代码审查</span>
+                  <button class="copy-button copy-icon-button" type="button" aria-label="复制提示词" data-copy-target="prompt-review">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                  </button>
+                </div>
+                <p id="prompt-review">审查这些改动，优先寻找会导致错误、安全问题或行为回归的风险。按严重程度排序，给出文件位置、触发条件和最小修复建议；不要只总结代码做了什么。</p>
+              </article>
+              <article class="prompt-card search-card" data-topic="prompt">
+                <div class="prompt-card-head">
+                  <span>03 · 学习概念</span>
+                  <button class="copy-button copy-icon-button" type="button" aria-label="复制提示词" data-copy-target="prompt-learn">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                  </button>
+                </div>
+                <p id="prompt-learn">用初学者能理解的方式解释 <code>[概念]</code>：先给一句话定义，再给现实类比、一个最小示例、三个常见误解，最后列出我可以用来自测的三个问题。</p>
+              </article>
+              <article class="prompt-card search-card" data-topic="prompt">
+                <div class="prompt-card-head">
+                  <span>04 · 方案比较</span>
+                  <button class="copy-button copy-icon-button" type="button" aria-label="复制提示词" data-copy-target="prompt-compare">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                  </button>
+                </div>
+                <p id="prompt-compare">比较 <code>[方案 A]</code> 与 <code>[方案 B]</code>。先说明判断标准，再按开发成本、运行成本、可维护性、风险和迁移难度对比。结论必须给推荐场景，不要只罗列优缺点。</p>
+              </article>
+              <article class="prompt-card search-card" data-topic="prompt">
+                <div class="prompt-card-head">
+                  <span>05 · 排错</span>
+                  <button class="copy-button copy-icon-button" type="button" aria-label="复制提示词" data-copy-target="prompt-debug">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                  </button>
+                </div>
+                <p id="prompt-debug">根据报错 <code>[原文]</code>、复现步骤 <code>[步骤]</code> 和相关日志排查问题。先列出最可能的三个原因及证据，再做最小范围诊断；确认根因后再修改。</p>
+              </article>
+              <article class="prompt-card search-card" data-topic="prompt">
+                <div class="prompt-card-head">
+                  <span>06 · 内容精炼</span>
+                  <button class="copy-button copy-icon-button" type="button" aria-label="复制提示词" data-copy-target="prompt-write">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                  </button>
+                </div>
+                <p id="prompt-write">把下面的内容改写给 <code>[目标读者]</code>。保留事实和数字，删除重复表达；先给结论，再解释理由。不要添加原文没有的案例或数据。</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section chapter glossary-section" id="glossary" data-observe>
+            <header class="chapter-header">
+              <p class="chapter-index">06 / GLOSSARY</p>
+              <div>
+                <h2>术语，是思考的把手</h2>
+                <p>不求背定义，先知道每个词解决什么问题，以及它会改变哪些决策。</p>
+              </div>
+            </header>
+
+            <dl class="glossary-grid">
+              <div class="glossary-item search-card" data-topic="glossary">
+                <dt>Token</dt>
+                <dd>模型处理文本的基本计量单位。上下文长度和费用通常都与 token 数相关，但字符数不总等于 token 数。</dd>
+              </div>
+              <div class="glossary-item search-card" data-topic="glossary">
+                <dt>Context Window</dt>
+                <dd>单次请求可容纳的上下文上限。内容不是越多越好，相关信息与噪声都会占用空间。</dd>
+              </div>
+              <div class="glossary-item search-card" data-topic="glossary">
+                <dt>Prompt</dt>
+                <dd>你在一次任务中给模型的目标、背景、约束和输入。它更像工作说明，而不是搜索关键词。</dd>
+              </div>
+              <div class="glossary-item search-card" data-topic="glossary">
+                <dt>Context Engineering</dt>
+                <dd>为完成任务而有选择地组织和维护上下文，包括文件、工具结果、历史消息和长期规则。</dd>
+              </div>
+              <div class="glossary-item search-card" data-topic="glossary">
+                <dt>Tool Calling</dt>
+                <dd>模型输出结构化调用意图，由应用执行外部函数或服务，再把结果交回模型继续处理。</dd>
+              </div>
+              <div class="glossary-item search-card" data-topic="glossary">
+                <dt>MCP</dt>
+                <dd>连接 AI 应用与外部数据、工具的一类开放协议。重点在标准化集成与权限边界。</dd>
+              </div>
+              <div class="glossary-item search-card" data-topic="glossary">
+                <dt>Skill</dt>
+                <dd>把一套可复用工作流、说明和资源打包，让智能体在合适场景下按固定方法完成任务。</dd>
+              </div>
+              <div class="glossary-item search-card" data-topic="glossary">
+                <dt>Agent</dt>
+                <dd>能够围绕目标观察环境、选择行动、调用工具并根据结果继续推进的系统。</dd>
+              </div>
+              <div class="glossary-item search-card" data-topic="glossary">
+                <dt>Structured Output</dt>
+                <dd>要求模型按约定结构返回数据，便于程序校验、存储与后续处理，而不是再解析自然语言。</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="section checklist-section" id="checklist" data-observe>
+            <div class="checklist-header">
+              <div>
+                <p class="chapter-index">YOUR TURN</p>
+                <h2>今天先掌握这 8 件事</h2>
+              </div>
+              <div class="checklist-count"><strong data-checklist-count>0</strong><span>/ 8</span></div>
+            </div>
+            <div class="checklist-grid">
+              <label><input type="checkbox" data-check="learn-codex" /><span>用 Codex 完成一次有验证结果的代码修改</span></label>
+              <label><input type="checkbox" data-check="learn-agents" /><span>写出项目级 AGENTS.md 的三条规则</span></label>
+              <label><input type="checkbox" data-check="learn-api" /><span>从服务端完成一次 API 请求</span></label>
+              <label><input type="checkbox" data-check="learn-security" /><span>确认密钥没有进入前端或 Git</span></label>
+              <label><input type="checkbox" data-check="learn-switch" /><span>理解 CC Switch 切换的是配置而非模型</span></label>
+              <label><input type="checkbox" data-check="learn-prompt" /><span>用“背景 / 目标 / 约束 / 验收”写提示词</span></label>
+              <label><input type="checkbox" data-check="learn-context" /><span>解释上下文工程与提示词的区别</span></label>
+              <label><input type="checkbox" data-check="learn-next" /><span>把一条重复流程沉淀为模板</span></label>
+            </div>
+            <div class="checklist-footer">
+              <p>进度保存在当前浏览器，不会上传。</p>
+              <button class="text-button" type="button" data-reset-progress>重置进度</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="empty-state" data-empty-state hidden>
+          <span>NO MATCHES</span>
+          <h2>没有找到相关笔记</h2>
+          <p>试试更短的关键词，或切换到“全部”主题。</p>
+          <button class="button button-primary" type="button" data-clear-search>清除搜索</button>
+        </section>
+
+        <footer class="footer">
+          <div>
+            <a class="brand footer-brand" href="#home">
+              <span class="brand-orbit" aria-hidden="true"><span>a</span></span>
+              <span class="brand-copy"><strong>applicableai</strong><span>.notes</span></span>
+            </a>
+            <p>把复杂工具，变成可复用的能力。</p>
+          </div>
+          <div class="footer-links">
+            <a href="#codex">Codex</a>
+            <a href="#api">API</a>
+            <a href="#ccswitch">CC Switch</a>
+            <a href="https://github.com/" target="_blank" rel="noreferrer" data-repo-link>GitHub ↗</a>
+          </div>
+          <p class="footer-meta">Built for learning · Last reviewed 2026.12.07</p>
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" data-toast>已复制到剪贴板</div>
+    <div class="nav-backdrop" data-nav-backdrop></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
